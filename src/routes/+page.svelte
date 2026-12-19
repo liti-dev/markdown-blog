@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as config from '$lib/config'
+	import Dog from '$lib/components/Dog.svelte'
 	import Pagination from '$lib/components/Pagination.svelte'
 	import PostList from '$lib/components/PostList.svelte'
 	import SEO from '$lib/components/SEO.svelte'
@@ -9,6 +10,7 @@
 
 	const POSTS_PER_PAGE = 10
 	let currentPage = $state(1)
+	let browsingTopics = $state(false)
 	const totalPages = $derived(Math.ceil(data.posts.length / POSTS_PER_PAGE))
 	const visiblePosts = $derived(
 		data.posts.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE)
@@ -28,8 +30,14 @@
 	</div>
 
 	<aside>
-		<h2>Seeds I've planted</h2>
-		<ul>
+		<div class="heading">
+			<h2>Seeds I've planted</h2>
+			<div class="dog"><Dog happy={browsingTopics} /></div>
+		</div>
+		<ul
+			onpointerenter={() => (browsingTopics = true)}
+			onpointerleave={() => (browsingTopics = false)}
+		>
 			{#each data.topics as { category, count } (category)}
 				<li><Tag {category} {count} /></li>
 			{/each}
@@ -67,8 +75,19 @@
 			top: var(--space-6);
 		}
 
+		.heading {
+			position: relative;
+			padding-bottom: var(--space-3);
+		}
+
+		/* Sits on the first row of chips, looking over at the posts */
+		.dog {
+			position: absolute;
+			bottom: -1px;
+			left: 11.5rem;
+		}
+
 		h2 {
-			margin-bottom: var(--space-3);
 			font-size: var(--text-sm);
 			line-height: 1.8;
 		}
