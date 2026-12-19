@@ -127,5 +127,5 @@ em! Tin vào con đường mình chọn nhé!
 ---
 
 [Linkedin](https://www.linkedin.com/in/thuyet-ng-03) |
-[Website](https://tia-nguyen.vercel.app/) |
+[Website](https://www.prettia.dev/) |
 [Facebook](https://www.facebook.com/akita311)
