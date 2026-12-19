@@ -20,7 +20,7 @@ performance.
 - **Styling**: plain CSS with design tokens in `src/app.css`
 - **Markdown**: MDsveX with Shiki highlighting
 - **Deployment**: Vercel (Edge Runtime)
-- **Typography**: Atkinson Hyperlegible Next, JetBrains Mono for code
+- **Typography**: Hanken Grotesk (covers Vietnamese), JetBrains Mono for code
 - **Icons**: Phosphor, only the ones used, in `src/lib/components/Icon.svelte`
 
 ## Design
