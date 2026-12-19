@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state'
+	import Me from '$lib/components/Me.svelte'
 </script>
 
 <div class="error">
+	<Me pose="running" />
 	<h1>{page.status}</h1>
 	<p>{page.error?.message}</p>
 	<a href="/">Back to home</a>
@@ -14,6 +16,7 @@
 		display: grid;
 		place-content: center;
 		gap: var(--space-3);
+		justify-items: center;
 		text-align: center;
 	}
 

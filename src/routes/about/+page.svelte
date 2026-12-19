@@ -1,9 +1,15 @@
+<script lang="ts">
+	import Me from '$lib/components/Me.svelte'
+</script>
+
 <svelte:head>
 	<title>About</title>
 	<meta name="description" content="About me" />
 </svelte:head>
 
 <div class="reading prose">
+	<Me pose="standing" />
+
 	<p>
 		Welcome to my digital garden! This is where I share thoughts about life, learning, and tech. 🌻
 	</p>

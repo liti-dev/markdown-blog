@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as config from '$lib/config'
 	import Dog from '$lib/components/Dog.svelte'
+	import Me from '$lib/components/Me.svelte'
 	import Pagination from '$lib/components/Pagination.svelte'
 	import PostList from '$lib/components/PostList.svelte'
 	import SEO from '$lib/components/SEO.svelte'
@@ -30,10 +31,7 @@
 	</div>
 
 	<aside>
-		<div class="heading">
-			<h2>Seeds I've planted</h2>
-			<div class="dog"><Dog happy={browsingTopics} /></div>
-		</div>
+		<h2>Seeds I've planted</h2>
 		<ul
 			onpointerenter={() => (browsingTopics = true)}
 			onpointerleave={() => (browsingTopics = false)}
@@ -42,6 +40,10 @@
 				<li><Tag {category} {count} /></li>
 			{/each}
 		</ul>
+		<div class="us">
+			<Me pose="sitting" />
+			<Dog happy={browsingTopics} />
+		</div>
 	</aside>
 </div>
 
@@ -75,20 +77,9 @@
 			top: var(--space-6);
 		}
 
-		.heading {
-			position: relative;
-			padding-bottom: var(--space-3);
-		}
-
-		/* Sits on the first row of chips, looking over at the posts */
-		.dog {
-			position: absolute;
-			bottom: -1px;
-			left: 11.5rem;
-		}
-
 		h2 {
 			font-size: var(--text-sm);
+			margin-bottom: var(--space-3);
 			line-height: 1.8;
 		}
 
@@ -100,6 +91,14 @@
 
 		li {
 			display: flex;
+		}
+
+		/* Both on the same ground, the dog looking up at me */
+		.us {
+			display: flex;
+			align-items: end;
+			gap: var(--space-5);
+			margin-top: var(--space-7);
 		}
 	}
 </style>
