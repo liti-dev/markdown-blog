@@ -1,5 +1,5 @@
 ---
-title: (Vietnamse) Journey into Tech
+title: (Vietnamese) Journey into Tech
 description:
   Chia sẻ hành trình chuyển ngành vào tech - từ giáo viên IELTS đến Software
   Engineer 🌱
