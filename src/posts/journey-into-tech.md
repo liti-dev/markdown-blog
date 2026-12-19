@@ -1,5 +1,5 @@
 ---
-title: (Vietnamse) Journey into Tech
+title: (Vietnamese) Journey into Tech
 description:
   Chia sẻ hành trình chuyển ngành vào tech - từ giáo viên IELTS đến Software
   Engineer 🌱
@@ -127,5 +127,5 @@ em! Tin vào con đường mình chọn nhé!
 ---
 
 [Linkedin](https://www.linkedin.com/in/thuyet-ng-03) |
-[Website](https://tia-nguyen.vercel.app/) |
+[Website](https://www.prettia.dev/) |
 [Facebook](https://www.facebook.com/akita311)

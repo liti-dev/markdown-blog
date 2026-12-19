@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state'
 	import { url, title as siteTitle, author } from '$lib/config'
 
 	interface Props {
@@ -21,8 +22,8 @@
 		image
 	}: Props = $props()
 
-	const fullUrl = slug ? `${url}/${slug}` : url
-	const fullTitle = slug ? title : `${title} | ${siteTitle}`
+	const fullUrl = $derived(page.url.pathname === '/' ? url : `${url}${page.url.pathname}`)
+	const fullTitle = $derived(slug ? title : `${title} | ${siteTitle}`)
 </script>
 
 <svelte:head>

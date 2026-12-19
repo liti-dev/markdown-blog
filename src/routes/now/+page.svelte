@@ -50,7 +50,7 @@
 					</ul>
 					<h2>October 2025</h2>
 					<ul>
-						<li>Tech talk about green sofware for Women Coding Community</li>
+						<li>Tech talk about green software for Women Coding Community</li>
 						<li>
 							Playing with Threlte for a <a
 								href="https://threlte-fullmoon.vercel.app/"
@@ -67,7 +67,7 @@
 							Vietnam could do something similar (actually they're in the process)
 						</li>
 						<li>
-							Starting ReCeiptly - an receipt scanner app that reveals insights into shopping habits
+							Starting ReCeiptly - a receipt scanner app that reveals insights into shopping habits
 							and tracks carbon footprint.
 						</li>
 						<li>
@@ -106,7 +106,7 @@
 					<ul>
 						<li>
 							Published my article on Branch and joined their virtual launch party (well, I should
-							start celebrating whenever I launch something) - a circle moment on my greeen software
+							start celebrating whenever I launch something) - a circle moment on my green software
 							journey.
 						</li>
 						<li>

@@ -15,7 +15,6 @@
 		"vercel-build": "npm run build"
 	},
 	"devDependencies": {
-		"@eslint/compat": "^1.2.5",
 		"@eslint/js": "^9.18.0",
 		"@sveltejs/adapter-vercel": "^6.3.3",
 		"@sveltejs/kit": "^2.61.1",
@@ -36,9 +35,9 @@
 	"dependencies": {
 		"@fontsource/atkinson-hyperlegible": "^5.1.1",
 		"@fontsource/jetbrains-mono": "^5.1.2",
+		"@lucide/svelte": "^1.87.0",
 		"@vercel/analytics": "^1.5.0",
 		"@vercel/speed-insights": "^1.2.0",
-		"lucide-svelte": "^0.476.0",
 		"shiki": "^3.1.0"
 	}
 }
