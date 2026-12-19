@@ -67,10 +67,8 @@ ol {
 	--text-2xl: clamp(1.875rem, 5vw, 2.5rem);
 
 	--leading-tight: 1.2;
-	--leading-normal: 1.5;
 	--leading-relaxed: 1.65;
 
-	--weight-normal: 400;
 	--weight-medium: 500;
 	--weight-bold: 600;
 
