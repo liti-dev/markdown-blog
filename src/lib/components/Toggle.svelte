@@ -1,35 +1,26 @@
 <script lang="ts">
-	import { fly } from 'svelte/transition'
-	import { Moon, Sun } from '@lucide/svelte'
 	import { theme } from '$lib/theme.svelte'
+	import Icon from './Icon.svelte'
+
+	const next = $derived(theme.current === 'dark' ? 'light' : 'dark')
 </script>
 
-<button on:click={theme.toggle} aria-label="Toggle theme">
-	{#if theme.current === 'dark'}
-		<div in:fly={{ y: 10 }}>
-			<Sun />
-			<span>Light</span>
-		</div>
-	{:else}
-		<div in:fly={{ y: -10 }}>
-			<Moon />
-			<span>Dark</span>
-		</div>
-	{/if}
+<button onclick={theme.toggle} aria-label="Switch to {next} mode">
+	<Icon name={next === 'light' ? 'sun' : 'moon'} />
 </button>
 
 <style>
 	button {
-		padding: 0;
-		font-weight: inherit;
-		background: none;
-		border: none;
-		box-shadow: none;
-		overflow: hidden;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin-inline: -0.75rem;
+		color: var(--muted);
+		transition: color 0.2s ease-out;
 
-		> * {
-			display: flex;
-			gap: var(--space-2);
+		&:hover {
+			color: var(--ink);
 		}
 	}
 </style>

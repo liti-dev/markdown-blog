@@ -2,16 +2,19 @@ import adapter from '@sveltejs/adapter-vercel'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 
 import { mdsvex, escapeSvelte } from 'mdsvex'
-import { createHighlighter } from 'shiki'
+import { createCssVariablesTheme, createHighlighter } from 'shiki'
 
 const langs = ['javascript', 'typescript', 'json', 'bash', 'cpp', 'css', 'html', 'svelte']
+
+// Colors come from the --shiki-* tokens in src/app.css, so code follows light and dark
+const theme = createCssVariablesTheme()
 
 let highlighterInstance
 
 async function getHighlighter() {
 	if (!highlighterInstance) {
 		highlighterInstance = await createHighlighter({
-			themes: ['poimandres'],
+			themes: [theme],
 			langs
 		})
 	}
@@ -27,7 +30,7 @@ const mdsvexOptions = {
 			if (!langs.includes(lang)) {
 				lang = 'text'
 			}
-			const html = escapeSvelte(highlighter.codeToHtml(code, { lang, theme: 'poimandres' }))
+			const html = escapeSvelte(highlighter.codeToHtml(code, { lang, theme: 'css-variables' }))
 			return `{@html \`${html}\` }`
 		}
 	}

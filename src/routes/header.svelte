@@ -1,19 +1,20 @@
 <script lang="ts">
+	import { page } from '$app/state'
 	import * as config from '$lib/config'
 	import Toggle from '$lib/components/Toggle.svelte'
+
+	const current = (path: string) => (page.url.pathname === path ? 'page' : undefined)
 </script>
 
 <nav>
-	<a href="/" class="title">
-		<b>{config.title}</b>
-	</a>
+	<a href="/" class="title">{config.title}</a>
 
 	<ul class="links">
 		<li>
-			<a href="/about">About</a>
+			<a href="/about" aria-current={current('/about')}>About</a>
 		</li>
 		<li>
-			<a href="/now">Now</a>
+			<a href="/now" aria-current={current('/now')}>Now</a>
 		</li>
 		<li>
 			<a href="https://tia-nguyen-portfolio.vercel.app/" target="_blank">Portfolio</a>
@@ -25,43 +26,35 @@
 
 <style>
 	nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1) var(--space-5);
+		width: 100%;
+		max-width: var(--width-page);
+		margin-inline: auto;
 		padding-block: var(--space-6);
-		border-bottom: 1px solid var(--border);
+	}
 
-		@media (min-width: 768px) {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-		}
+	.title {
+		margin-right: auto;
+		font-weight: var(--weight-medium);
+	}
 
-		.links {
-			margin-block: var(--space-4);
-
-			@media (min-width: 768px) {
-				display: flex;
-				gap: var(--space-6);
-				margin-block: 0;
-			}
-		}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-5);
+		font-size: var(--text-base);
 
 		a {
-			color: var(--text-2);
-			font-family: var(--font-mono);
-			font-size: var(--text-sm);
-			text-transform: uppercase;
-			letter-spacing: 0.05em;
-			text-decoration: none;
-			border-bottom: none;
-			transition: color 0.2s ease;
+			color: var(--muted);
+			transition: color 0.2s ease-out;
 
-			&:hover {
-				color: var(--brand);
+			&:hover,
+			&[aria-current] {
+				color: var(--ink);
 			}
-		}
-
-		.title {
-			color: var(--text-1);
-			font-size: var(--text-base);
 		}
 	}
 </style>

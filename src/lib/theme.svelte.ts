@@ -1,13 +1,20 @@
+import { MediaQuery } from 'svelte/reactivity'
 import { browser } from '$app/environment'
 
+type Scheme = 'light' | 'dark'
+
+// The visitor's own choice wins; until they make one, the device decides
 class Theme {
-	current = $state(browser && localStorage.getItem('color-scheme'))
+	#chosen = $state<Scheme | null>(browser ? (localStorage.getItem('color-scheme') as Scheme) : null)
+	#deviceDark = new MediaQuery('(prefers-color-scheme: dark)', false)
+
+	current: Scheme = $derived(this.#chosen ?? (this.#deviceDark.current ? 'dark' : 'light'))
 
 	toggle = () => {
-		const theme = this.current === 'dark' ? 'light' : 'dark'
-		document.documentElement.setAttribute('color-scheme', theme)
-		localStorage.setItem('color-scheme', theme)
-		this.current = theme
+		const scheme = this.current === 'dark' ? 'light' : 'dark'
+		document.documentElement.setAttribute('color-scheme', scheme)
+		localStorage.setItem('color-scheme', scheme)
+		this.#chosen = scheme
 	}
 }
 

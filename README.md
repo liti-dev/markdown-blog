@@ -9,7 +9,7 @@ performance.
 - 📝 Markdown-based blog posts with frontmatter
 - 🎨 Syntax highlighting with Shiki
 - 🏷️ Category-based post organization
-- 📱 Responsive design with Open Props
+- 📱 Responsive design, light and dark, from a small set of design tokens
 - ⚡ Edge Runtime for fast global performance
 - 🔍 SEO-optimized with automatic sitemap generation
 - 📊 Vercel Analytics and Speed Insights integration
@@ -17,10 +17,20 @@ performance.
 ## Tech Stack
 
 - **Framework**: SvelteKit 2
-- **Styling**: Open Props + CSS
+- **Styling**: plain CSS with design tokens in `src/app.css`
 - **Markdown**: MDsveX with Shiki highlighting
 - **Deployment**: Vercel (Edge Runtime)
-- **Typography**: Atkinson Hyperlegible + JetBrains Mono
+- **Typography**: Atkinson Hyperlegible Next, JetBrains Mono for code
+- **Icons**: Phosphor, only the ones used, in `src/lib/components/Icon.svelte`
+
+## Design
+
+Color is five roles in `src/app.css`: `--bg`, `--surface`, `--ink`, `--muted`
+and `--accent`. Each holds its light and dark value, so a new palette means
+changing those lines only.
+
+A post with `status: tree` is finished and shows a tree; any other status shows
+a plant. A topic turns from plant to tree at three posts.
 
 ## Getting Started
 
