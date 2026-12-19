@@ -45,7 +45,10 @@ ol {
 	--surface: light-dark(oklch(0.955 0.0027 106), oklch(0.234 0.0038 107)); /* #f0f0ee, #1e1e1c */
 	--ink: light-dark(oklch(0.23 0.0038 107), oklch(0.936 0.004 106)); /* #1d1d1b, #eaeae7 */
 	--muted: light-dark(oklch(0.509 0.0047 107), oklch(0.691 0.0072 107)); /* #666663, #9c9c97 */
-	--accent: var(--ink); /* icons and the selected state; give it a hue to add color */
+	--accent: light-dark(
+		oklch(0.52 0.115 150),
+		oklch(0.75 0.13 150)
+	); /* #2d7b44, #6cc581; growing icons and focus rings */
 
 	/* Derived from ink: chip outlines and link underlines */
 	--line: color-mix(in oklab, var(--ink) 12%, transparent);
@@ -103,7 +106,7 @@ ol {
 	--shiki-token-string: var(--muted);
 	--shiki-token-string-expression: var(--muted);
 	--shiki-token-constant: var(--ink);
-	--shiki-token-keyword: var(--accent);
+	--shiki-token-keyword: var(--ink);
 	--shiki-token-parameter: var(--ink);
 	--shiki-token-function: var(--ink);
 	--shiki-token-punctuation: var(--ink);
