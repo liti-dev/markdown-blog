@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Post } from '$lib/types'
 	import { formatDate, isGrown } from '$lib/utils'
-	import BloomText from './BloomText.svelte'
 	import GrowIcon from './GrowIcon.svelte'
 
 	let { posts }: { posts: Post[] } = $props()
@@ -13,7 +12,7 @@
 			<span class="icon"><GrowIcon name={isGrown(post) ? 'tree' : 'plant'} /></span>
 			<div>
 				<h2>
-					<a href="/{post.slug}" aria-label={post.title}><BloomText text={post.title} /></a>
+					<a href="/{post.slug}">{post.title}</a>
 				</h2>
 				<p>{post.description}</p>
 				<p class="date">
@@ -38,9 +37,12 @@
 		&:has(a:hover, a:focus-visible) {
 			--grown: 0%;
 			--grow-time: var(--time-open);
-			--bloom: 1;
-			--bloom-time: 0.45s;
-			--bloom-ease: var(--ease-bloom);
+
+			a {
+				transform: translateX(4px);
+				transition-duration: var(--time-open);
+				transition-timing-function: var(--ease-out);
+			}
 		}
 	}
 
@@ -52,6 +54,16 @@
 		font-size: var(--text-lg);
 		line-height: 1.35;
 		text-wrap: wrap;
+
+		a {
+			display: inline-block;
+			transition: transform var(--time-close) ease-out;
+
+			@media (prefers-reduced-motion: reduce) {
+				transform: none;
+				transition: none;
+			}
+		}
 	}
 
 	p {

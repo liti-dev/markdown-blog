@@ -93,7 +93,6 @@ ol {
 
 	/* Motion: slow to open, quick to close */
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-	--ease-bloom: cubic-bezier(0.34, 4.6, 0.5, 1);
 	--time-open: 0.4s;
 	--time-close: 0.18s;
 
