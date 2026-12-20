@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { topicLabel } from '$lib/utils'
-	import BackLink from '$lib/components/BackLink.svelte'
-	import PostList from '$lib/components/PostList.svelte'
+	import Garden from '$lib/components/Garden.svelte'
 
 	let { data } = $props()
 </script>
@@ -14,14 +12,6 @@
 	/>
 </svelte:head>
 
-<div class="reading">
-	<BackLink />
-	<h1>{topicLabel(data.category)}</h1>
-	<PostList posts={data.posts} />
-</div>
-
-<style>
-	h1 {
-		margin-bottom: var(--space-7);
-	}
-</style>
+{#key data.category}
+	<Garden posts={data.posts} topics={data.topics} topic={data.category} />
+{/key}

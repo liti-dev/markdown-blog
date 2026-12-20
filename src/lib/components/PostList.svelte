@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Post } from '$lib/types'
+	import { glide } from '$lib/glide.svelte'
 	import { formatDate, isGrown } from '$lib/utils'
 	import GrowIcon from './GrowIcon.svelte'
 
@@ -12,7 +13,7 @@
 			<span class="icon"><GrowIcon name={isGrown(post) ? 'tree' : 'plant'} /></span>
 			<div>
 				<h2>
-					<a href="/{post.slug}">{post.title}</a>
+					<a href="/{post.slug}" style:view-transition-name={glide.name(post.slug)}>{post.title}</a>
 				</h2>
 				<p>{post.description}</p>
 				<p class="date">
