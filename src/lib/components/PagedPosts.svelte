@@ -111,7 +111,7 @@
 		}
 	}
 
-	.list :global(h2 a) {
+	.list :global(h2 .title) {
 		@media (min-width: 768px) and (max-width: 1279px) {
 			display: -webkit-box;
 			width: fit-content;

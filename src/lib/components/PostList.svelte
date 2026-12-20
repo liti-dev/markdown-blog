@@ -13,7 +13,11 @@
 			<span class="icon"><GrowIcon name={isGrown(post) ? 'tree' : 'plant'} /></span>
 			<div>
 				<h2>
-					<a href="/{post.slug}" style:view-transition-name={glide.name(post.slug)}>{post.title}</a>
+					<a href="/{post.slug}">
+						<span class="title" style:view-transition-name={glide.name(post.slug)}
+							>{post.title}</span
+						>
+					</a>
 				</h2>
 				<p>{post.description}</p>
 				<p class="date">
@@ -34,15 +38,27 @@
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		column-gap: 0.875rem;
+		position: relative;
+		isolation: isolate;
+
+		/* Reaches past the row, so the text keeps its place */
+		&::before {
+			content: '';
+			position: absolute;
+			inset: -0.875rem -1rem;
+			z-index: -1;
+			border-radius: var(--radius-md);
+			background: var(--surface);
+			opacity: 0;
+			transition: opacity 0.15s ease-out;
+		}
 
 		&:has(a:hover, a:focus-visible) {
 			--grown: 0%;
 			--grow-time: var(--time-open);
 
-			a {
-				transform: translateX(4px);
-				transition-duration: var(--time-open);
-				transition-timing-function: var(--ease-out);
+			&::before {
+				opacity: 1;
 			}
 		}
 	}
@@ -56,14 +72,15 @@
 		line-height: 1.35;
 		text-wrap: wrap;
 
-		a {
-			display: inline-block;
-			transition: transform var(--time-close) ease-out;
+		/* The link covers the whole row, up to the next one */
+		a::after {
+			content: '';
+			position: absolute;
+			inset: -1rem;
+		}
 
-			@media (prefers-reduced-motion: reduce) {
-				transform: none;
-				transition: none;
-			}
+		.title {
+			display: inline-block;
 		}
 	}
 
