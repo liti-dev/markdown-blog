@@ -44,16 +44,39 @@
 	.links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-5);
+		gap: var(--space-1) 0.125rem;
+		/* Makes up for the links' own padding, so the words line up with the rest */
+		margin-inline: -0.6875rem;
 		font-size: var(--text-base);
 
 		a {
+			position: relative;
+			display: block;
+			/* As tight as the topic chips */
+			padding: var(--space-1) 0.6875rem;
+			border-radius: var(--radius-full);
 			color: var(--muted);
-			transition: color 0.2s ease-out;
+			line-height: 1.4;
+			transition:
+				background-color 0.15s ease-out,
+				color 0.15s ease-out,
+				transform 0.16s var(--ease-out);
+
+			/* A larger tap area than the background itself */
+			&::after {
+				content: '';
+				position: absolute;
+				inset: -7px 0;
+			}
 
 			&:hover,
 			&[aria-current] {
+				background: var(--surface);
 				color: var(--ink);
+			}
+
+			&:active {
+				transform: var(--press);
 			}
 		}
 	}
