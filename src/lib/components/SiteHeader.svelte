@@ -1,13 +1,17 @@
 <script lang="ts">
 	import { page } from '$app/state'
 	import * as config from '$lib/config'
+	import BlossomBranch from './BlossomBranch.svelte'
 	import ThemeToggle from './ThemeToggle.svelte'
 
 	const current = (path: string) => (page.url.pathname === path ? 'page' : undefined)
 </script>
 
 <nav>
-	<a href="/" class="title">{config.title}</a>
+	<a href="/" class="title">
+		{config.title}
+		<BlossomBranch />
+	</a>
 
 	<ul class="links">
 		<li>
@@ -54,8 +58,24 @@
 	}
 
 	.title {
+		position: relative;
+		isolation: isolate;
 		margin-right: auto;
 		font-weight: var(--weight-medium);
+
+		&:focus-visible {
+			--bloom: 1;
+			--bloom-time: 0.6s;
+			--branch-time: 0.7s;
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				--bloom: 1;
+				--bloom-time: 0.6s;
+				--branch-time: 0.7s;
+			}
+		}
 	}
 
 	.links {

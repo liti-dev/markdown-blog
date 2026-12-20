@@ -27,7 +27,8 @@ performance.
 
 Color is five roles in `src/app.css`: `--bg`, `--surface`, `--ink`, `--muted`
 and `--accent`. Each holds its light and dark value, so a new palette means
-changing those lines only.
+changing those lines only. The branch of blossoms under the site name has three
+of its own: `--petal`, `--stamen` and `--bark`.
 
 A post with `status: tree` is finished and shows a tree; any other status shows
 a plant. A topic turns from plant to tree at three posts.
