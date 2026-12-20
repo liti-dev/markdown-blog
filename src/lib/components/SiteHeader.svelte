@@ -32,8 +32,25 @@
 		gap: var(--space-1) var(--space-5);
 		width: 100%;
 		max-width: var(--width-page);
-		margin-inline: auto;
-		padding-block: var(--space-6);
+		/* The space above scrolls away, so it is slimmer once it sticks */
+		--edge: var(--space-2);
+		margin: 0 auto calc(var(--space-6) - var(--edge));
+		padding-block: var(--space-6) var(--edge);
+		/* Covers the full width of the window, and fades out below so text isn't cut off sharply */
+		border-image: linear-gradient(var(--bg) calc(100% - 1rem), transparent) fill 0 / 0 / 0 100vw
+			1rem;
+		view-transition-name: site-header;
+
+		@media (min-width: 768px) {
+			--edge: var(--space-3);
+		}
+
+		/* A phone on its side has no room to spare */
+		@media (min-height: 30rem) {
+			position: sticky;
+			top: calc(var(--edge) - var(--space-6));
+			z-index: 1;
+		}
 	}
 
 	.title {

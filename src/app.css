@@ -99,6 +99,17 @@ ol {
 	--width-page: 67.5rem;
 	--width-reading: 40rem;
 
+	/* Height of the header once it sticks: none on short screens, where it scrolls away */
+	--bar: 0rem;
+
+	@media (min-height: 30rem) {
+		--bar: 6rem;
+	}
+
+	@media (min-height: 30rem) and (min-width: 768px) {
+		--bar: 4.25rem;
+	}
+
 	/* Radii */
 	--radius-sm: 4px;
 	--radius-md: 10px;
@@ -138,6 +149,11 @@ ol {
 }
 
 /* ─── Base ─── */
+html {
+	/* Links to a heading stop below the header */
+	scroll-padding-top: calc(var(--bar) + var(--space-4));
+}
+
 body {
 	min-height: 100vh;
 	background: var(--bg);
@@ -209,6 +225,14 @@ button {
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 0.15s;
+}
+
+::view-transition-group(site-header) {
+	animation-duration: 0.15s;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
 }
 
 ::view-transition-group(post-title) {

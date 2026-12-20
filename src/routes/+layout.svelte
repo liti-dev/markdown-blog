@@ -39,9 +39,8 @@
 	.layout {
 		min-height: 100vh;
 		max-inline-size: 1440px;
-		display: grid;
-		grid-template-rows: auto 1fr auto;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		margin-inline: auto;
 		padding-inline: var(--space-5);
 
@@ -54,6 +53,7 @@
 		}
 
 		main {
+			flex: 1;
 			padding-block: var(--space-7);
 		}
 	}
