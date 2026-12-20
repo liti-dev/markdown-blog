@@ -19,6 +19,8 @@
 <style>
 	.content-layout {
 		display: grid;
+		/* Never wider than the page, so a long line of code scrolls inside its own block */
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-8);
 		max-width: var(--width-page);
 		margin-inline: auto;
