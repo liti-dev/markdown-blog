@@ -61,6 +61,10 @@ ol {
 		oklch(0.52 0.115 150),
 		oklch(0.75 0.13 150)
 	); /* #2d7b44, #6cc581; growing icons and focus rings */
+	/* The branch of blossoms under the site name */
+	--petal: light-dark(oklch(0.88 0.17 96), oklch(0.84 0.155 94));
+	--stamen: oklch(0.58 0.18 42);
+	--bark: light-dark(oklch(0.42 0.06 50), oklch(0.6 0.06 55));
 
 	/* Derived from ink: chip outlines and link underlines */
 	--line: color-mix(in oklab, var(--ink) 12%, transparent);
@@ -98,6 +102,17 @@ ol {
 	/* Widths */
 	--width-page: 67.5rem;
 	--width-reading: 40rem;
+
+	/* Height of the header once it sticks: none on short screens, where it scrolls away */
+	--bar: 0rem;
+
+	@media (min-height: 30rem) {
+		--bar: 6rem;
+	}
+
+	@media (min-height: 30rem) and (min-width: 768px) {
+		--bar: 4.25rem;
+	}
 
 	/* Radii */
 	--radius-sm: 4px;
@@ -138,6 +153,11 @@ ol {
 }
 
 /* ─── Base ─── */
+html {
+	/* Links to a heading stop below the header */
+	scroll-padding-top: calc(var(--bar) + var(--space-4));
+}
+
 body {
 	min-height: 100vh;
 	background: var(--bg);
@@ -209,6 +229,14 @@ button {
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 0.15s;
+}
+
+::view-transition-group(site-header) {
+	animation-duration: 0.15s;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
 }
 
 ::view-transition-group(post-title) {

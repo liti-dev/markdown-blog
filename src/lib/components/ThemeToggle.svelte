@@ -26,15 +26,26 @@
 	button {
 		display: grid;
 		place-items: center;
-		width: 2.75rem;
-		height: 2.75rem;
-		margin-inline: -0.75rem;
+		position: relative;
+		width: 1.875rem;
+		height: 1.875rem;
+		margin: 0.4375rem -0.3125rem;
+		border-radius: var(--radius-full);
 		color: var(--muted);
 		transition:
-			color 0.2s ease-out,
+			background-color 0.15s ease-out,
+			color 0.15s ease-out,
 			transform 0.16s var(--ease-out);
 
+		/* A larger tap area than the circle itself */
+		&::after {
+			content: '';
+			position: absolute;
+			inset: -7px;
+		}
+
 		&:hover {
+			background: var(--surface);
 			color: var(--ink);
 		}
 
