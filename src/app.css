@@ -1,7 +1,7 @@
-@import '@fontsource/atkinson-hyperlegible';
+@import '@fontsource-variable/hanken-grotesk';
 @import '@fontsource/jetbrains-mono';
 
-/* ─── Minimal reset ─── */
+/* ─── Reset ─── */
 *,
 *::before,
 *::after {
@@ -12,10 +12,6 @@
 	margin: 0;
 }
 
-body {
-	-webkit-font-smoothing: antialiased;
-}
-
 img,
 picture,
 video,
@@ -23,6 +19,7 @@ canvas,
 svg {
 	display: block;
 	max-width: 100%;
+	height: auto;
 }
 
 input,
@@ -30,81 +27,52 @@ button,
 textarea,
 select {
 	font: inherit;
+	color: inherit;
 }
 
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	overflow-wrap: break-word;
+ul,
+ol {
+	list-style: none;
+	padding: 0;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	text-wrap: balance;
-}
+/* ─── Tokens ─── */
+:root {
+	color-scheme: light dark;
 
-/* ─── Base heading sizes ─── */
-h1 {
-	font-size: var(--text-2xl);
-	font-weight: var(--weight-bold);
-	line-height: var(--leading-tight);
-}
-h2 {
-	font-size: var(--text-xl);
-	font-weight: var(--weight-bold);
-	line-height: var(--leading-tight);
-}
-h3 {
-	font-size: var(--text-lg);
-	font-weight: var(--weight-bold);
-	line-height: var(--leading-tight);
-}
-h4,
-h5,
-h6 {
-	font-size: var(--text-md);
-	font-weight: var(--weight-medium);
-	line-height: var(--leading-tight);
-}
+	/* Color: five roles, each with a light and a dark value. Change the palette here only. */
+	--bg: light-dark(oklch(0.988 0.0013 106), oklch(0.186 0.002 107)); /* #fbfbfa, #131312 */
+	--surface: light-dark(oklch(0.955 0.0027 106), oklch(0.234 0.0038 107)); /* #f0f0ee, #1e1e1c */
+	--ink: light-dark(oklch(0.23 0.0038 107), oklch(0.936 0.004 106)); /* #1d1d1b, #eaeae7 */
+	--muted: light-dark(oklch(0.509 0.0047 107), oklch(0.691 0.0072 107)); /* #666663, #9c9c97 */
+	--accent: light-dark(
+		oklch(0.52 0.115 150),
+		oklch(0.75 0.13 150)
+	); /* #2d7b44, #6cc581; growing icons and focus rings */
 
-html {
-	/* ─── Typography ─── */
-	--font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+	/* Derived from ink: chip outlines and link underlines */
+	--line: color-mix(in oklab, var(--ink) 12%, transparent);
+	--line-strong: color-mix(in oklab, var(--ink) 35%, transparent);
+
+	/* Type */
+	--font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', monospace;
 
-	--font-system-ui: var(--font-sans);
-	--font-monospace-code: var(--font-mono);
-
-	/* Type scale — 1.25 ratio (Major Third) */
-	--text-xs: 0.64rem;
-	--text-sm: 0.8rem;
+	--text-xs: 0.875rem;
+	--text-sm: 0.9375rem;
 	--text-base: 1rem;
-	--text-md: 1.125rem;
+	--text-md: 1.0625rem;
 	--text-lg: 1.25rem;
-	--text-xl: 1.563rem;
-	--text-2xl: 1.953rem;
-	--text-3xl: 2.441rem;
-	--text-4xl: 3.052rem;
+	--text-xl: 1.5rem;
+	--text-2xl: clamp(1.875rem, 5vw, 2.5rem);
 
-	/* Line heights */
 	--leading-tight: 1.2;
-	--leading-normal: 1.5;
-	--leading-relaxed: 1.7;
+	--leading-relaxed: 1.65;
 
-	/* Font weights */
-	--weight-normal: 400;
 	--weight-medium: 500;
-	--weight-bold: 700;
+	--weight-bold: 600;
 
-	/* ─── Spacing (8px base) ─── */
+	/* Spacing */
 	--space-1: 0.25rem;
 	--space-2: 0.5rem;
 	--space-3: 0.75rem;
@@ -115,332 +83,225 @@ html {
 	--space-8: 4rem;
 	--space-9: 6rem;
 
-	/* ─── Radii — sharp, no rounding ─── */
-	--radius-sm: 0;
-	--radius-md: 0;
-	--radius-lg: 0;
+	/* Widths */
+	--width-page: 67.5rem;
+	--width-reading: 40rem;
 
-	/* ─── Palette — retro-futuristic ─── */
-	--accent-1: #1a2e1a;
-	--accent-2: #2a4a2a;
-	--accent-3: #4a7a4a;
-	--accent-4: #6aaa6a;
-	--accent-5: #8fcc8f;
-	--accent-6: #b3e0b3;
-	--accent-7: #c8a050;
-	--accent-8: #a07830;
-	--accent-9: #785020;
+	/* Radii */
+	--radius-sm: 4px;
+	--radius-md: 10px;
+	--radius-full: 99px;
 
-	/* ─── Dark theme (primary — terminal-like) ─── */
-	--brand-dark: oklch(0.68 0.12 145);
-	--text-1-dark: oklch(0.88 0.01 90);
-	--text-2-dark: oklch(0.62 0.01 90);
-	--surface-1-dark: oklch(0.15 0.005 90);
-	--surface-2-dark: oklch(0.18 0.005 90);
-	--surface-3-dark: oklch(0.22 0.005 90);
-	--surface-4-dark: oklch(0.26 0.005 90);
-	--background-dark: none;
-	--border-dark: oklch(0.26 0.005 90);
+	/* Motion: slow to open, quick to close */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--time-open: 0.4s;
+	--time-close: 0.18s;
 
-	/* ─── Light theme (warm paper, not white) ─── */
-	--brand-light: oklch(0.5 0.1 145);
-	--text-1-light: oklch(0.25 0.01 90);
-	--text-2-light: oklch(0.45 0.01 90);
-	--surface-1-light: oklch(0.94 0.01 90);
-	--surface-2-light: oklch(0.91 0.01 90);
-	--surface-3-light: oklch(0.87 0.01 90);
-	--surface-4-light: oklch(0.83 0.01 90);
-	--background-light: none;
-	--border-light: oklch(0.83 0.01 90);
+	/* Code blocks (Shiki's css-variables theme, see svelte.config.js) */
+	--shiki-foreground: var(--ink);
+	--shiki-background: var(--surface);
+	--shiki-token-comment: var(--muted);
+	--shiki-token-string: var(--muted);
+	--shiki-token-string-expression: var(--muted);
+	--shiki-token-constant: var(--ink);
+	--shiki-token-keyword: var(--ink);
+	--shiki-token-parameter: var(--ink);
+	--shiki-token-function: var(--ink);
+	--shiki-token-punctuation: var(--ink);
+	--shiki-token-link: var(--ink);
 }
 
-/* ─── Theme application ─── */
-:root {
-	color-scheme: dark;
-
-	--brand: var(--brand-dark);
-	--text-1: var(--text-1-dark);
-	--text-2: var(--text-2-dark);
-	--surface-1: var(--surface-1-dark);
-	--surface-2: var(--surface-2-dark);
-	--surface-3: var(--surface-3-dark);
-	--surface-4: var(--surface-4-dark);
-	--background: var(--background-dark);
-	--border: var(--border-dark);
-}
-
-@media (prefers-color-scheme: light) {
-	:root {
-		color-scheme: light;
-
-		--brand: var(--brand-light);
-		--text-1: var(--text-1-light);
-		--text-2: var(--text-2-light);
-		--surface-1: var(--surface-1-light);
-		--surface-2: var(--surface-2-light);
-		--surface-3: var(--surface-3-light);
-		--surface-4: var(--surface-4-light);
-		--background: var(--background-light);
-		--border: var(--border-light);
-	}
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		color-scheme: dark;
-
-		--brand: var(--brand-dark);
-		--text-1: var(--text-1-dark);
-		--text-2: var(--text-2-dark);
-		--surface-1: var(--surface-1-dark);
-		--surface-2: var(--surface-2-dark);
-		--surface-3: var(--surface-3-dark);
-		--surface-4: var(--surface-4-dark);
-		--background: var(--background-dark);
-		--border: var(--border-dark);
-	}
-}
-
-[color-scheme='dark'] {
-	color-scheme: dark;
-
-	--brand: var(--brand-dark);
-	--text-1: var(--text-1-dark);
-	--text-2: var(--text-2-dark);
-	--surface-1: var(--surface-1-dark);
-	--surface-2: var(--surface-2-dark);
-	--surface-3: var(--surface-3-dark);
-	--surface-4: var(--surface-4-dark);
-	--background: var(--background-dark);
-	--border: var(--border-dark);
-}
-
-[color-scheme='light'] {
+/* The header's toggle sets this attribute; without it the device decides */
+:root[color-scheme='light'] {
 	color-scheme: light;
+}
 
-	--brand: var(--brand-light);
-	--text-1: var(--text-1-light);
-	--text-2: var(--text-2-light);
-	--surface-1: var(--surface-1-light);
-	--surface-2: var(--surface-2-light);
-	--surface-3: var(--surface-3-light);
-	--surface-4: var(--surface-4-light);
-	--background: var(--background-light);
-	--border: var(--border-light);
+:root[color-scheme='dark'] {
+	color-scheme: dark;
 }
 
 /* ─── Base ─── */
-html {
-	height: 100%;
-	font-family: var(--font-sans);
-	font-size: 100%;
-	line-height: var(--leading-normal);
-	color: var(--text-1);
-	accent-color: var(--brand);
-	background-color: var(--surface-1);
-}
-
 body {
-	min-height: 100%;
+	min-height: 100vh;
+	background: var(--bg);
+	color: var(--ink);
+	accent-color: var(--accent);
+	font-family: var(--font-sans);
 	font-size: var(--text-md);
 	line-height: var(--leading-relaxed);
+	-webkit-font-smoothing: antialiased;
 }
 
-/* ─── Elements ─── */
-img {
-	border-radius: 0;
-	height: auto;
-	max-width: 100%;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-size: var(--text-base);
+	font-weight: var(--weight-medium);
+	line-height: var(--leading-tight);
+	text-wrap: balance;
+	overflow-wrap: break-word;
 }
 
-button {
-	box-shadow: none;
-	border-radius: 0;
-	background: transparent;
-	border: 1px solid var(--border);
-	color: var(--text-1);
-	font-family: var(--font-mono);
-	cursor: pointer;
+h1 {
+	font-size: var(--text-2xl);
+}
+
+h2 {
+	font-size: var(--text-xl);
+}
+
+h3 {
+	font-size: var(--text-lg);
+}
+
+p {
+	overflow-wrap: break-word;
+}
+
+strong,
+b {
+	font-weight: var(--weight-bold);
 }
 
 a {
-	color: var(--brand);
+	color: inherit;
 	text-decoration: none;
-	border-bottom: 1px solid transparent;
-	transition:
-		border-color 0.2s ease,
-		color 0.2s ease;
 }
 
-a:visited {
-	color: var(--accent-8);
-}
-
-a:hover {
-	border-bottom-color: currentColor;
-}
-
-ul,
-ol {
-	list-style: none;
+button {
 	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
 }
 
-li {
-	padding-inline-start: 0;
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: var(--radius-sm);
 }
 
-figure {
-	margin: var(--space-5) 0;
-	max-width: 100%;
-}
-
-figure img {
-	height: auto;
-}
-
-figcaption {
-	max-inline-size: none;
-	display: block;
-	text-align: center;
-	margin-top: var(--space-2);
-	color: var(--text-2);
-	font-size: var(--text-sm);
-	font-family: var(--font-mono);
-}
-
-blockquote {
-	margin: var(--space-5) 0;
-	padding: var(--space-4) var(--space-5);
-	border-left: 2px solid var(--brand);
-	background: var(--surface-2);
-}
-
-/* ─── Utility surfaces ─── */
-.surface-1 {
-	background-color: var(--surface-1);
-	color: var(--text-2);
-}
-
-.surface-2 {
-	background-color: var(--surface-2);
-	color: var(--text-2);
-}
-
-.surface-3 {
-	background-color: var(--surface-3);
-	color: var(--text-1);
-}
-
-.surface-4 {
-	background-color: var(--surface-4);
-	color: var(--text-1);
+/* ─── Reading column: posts, Now, About ─── */
+.reading {
+	max-width: var(--width-reading);
+	margin-inline: auto;
 }
 
 /* ─── Prose (article content) ─── */
 .prose {
-	font-size: var(--text-md);
-	line-height: var(--leading-relaxed);
+	> :first-child {
+		margin-top: 0;
+	}
 
 	p {
-		max-inline-size: none;
-		margin: 0;
-		margin-top: var(--space-5);
-
-		&:has(img) {
-			display: contents;
-		}
+		margin-top: 1.25rem;
 	}
 
 	h2 {
-		font-size: var(--text-xl);
-		font-weight: var(--weight-bold);
-		line-height: var(--leading-tight);
-		margin-top: var(--space-8);
-		margin-bottom: var(--space-4);
-		max-inline-size: none;
-		font-family: var(--font-mono);
-		letter-spacing: -0.02em;
+		margin-top: var(--space-7);
+		margin-bottom: var(--space-3);
 	}
 
 	h3 {
-		font-size: var(--text-lg);
-		font-weight: var(--weight-bold);
-		line-height: var(--leading-tight);
-		margin-top: var(--space-7);
-		margin-bottom: var(--space-3);
-		max-inline-size: none;
-		font-family: var(--font-mono);
-		letter-spacing: -0.01em;
-	}
-
-	h4,
-	h5,
-	h6 {
-		font-size: var(--text-md);
-		font-weight: var(--weight-medium);
-		line-height: var(--leading-tight);
 		margin-top: var(--space-6);
-		margin-bottom: var(--space-3);
-		max-inline-size: none;
-		font-family: var(--font-mono);
+		margin-bottom: var(--space-2);
 	}
 
-	:is(ul, ol) {
-		list-style-type: '– ';
-		padding-left: var(--space-5);
-		margin-top: var(--space-4);
-	}
-
-	:is(ul, ol) li {
-		margin-block: var(--space-2);
-		padding-inline-start: var(--space-2);
-		max-inline-size: none;
-	}
-
-	pre {
-		max-inline-size: 100%;
-		padding: var(--space-5);
-		border-radius: 0;
-		tab-size: 2;
-		background: var(--surface-2);
-		border: 1px solid var(--border);
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		line-height: var(--leading-normal);
+	:is(h4, h5, h6) {
 		margin-top: var(--space-5);
-		white-space: pre;
-		overflow-x: auto;
+		margin-bottom: var(--space-2);
+	}
 
-		@media (max-width: 768px) {
-			max-width: calc(100vw - 2 * var(--space-5));
-			-webkit-overflow-scrolling: touch;
+	a {
+		text-decoration: underline;
+		text-decoration-color: var(--line-strong);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+		transition: text-decoration-color 0.2s ease-out;
+
+		&:hover {
+			text-decoration-color: currentColor;
 		}
 	}
 
+	:is(ul, ol) {
+		margin-top: var(--space-4);
+		padding-left: 1.25rem;
+	}
+
+	ul {
+		list-style: disc;
+	}
+
+	ol {
+		list-style: decimal;
+	}
+
+	li {
+		margin-block: 0.625rem;
+		padding-left: var(--space-1);
+
+		&::marker {
+			color: var(--muted);
+		}
+	}
+
+	blockquote {
+		margin-top: var(--space-5);
+		padding: 1.125rem 1.375rem;
+		border-radius: var(--radius-md);
+		background: var(--surface);
+
+		> :first-child {
+			margin-top: 0;
+		}
+	}
+
+	pre {
+		margin-top: var(--space-5);
+		padding: 1.25rem 1.375rem;
+		overflow-x: auto;
+		border-radius: var(--radius-md);
+		background: var(--surface);
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		line-height: var(--leading-relaxed);
+		tab-size: 2;
+	}
+
 	code {
+		padding: 0.15em 0.4em;
+		border-radius: var(--radius-sm);
+		background: var(--surface);
 		font-family: var(--font-mono);
 		font-size: 0.875em;
-		background: var(--surface-2);
-		padding: 0.15em 0.4em;
-		border-radius: 0;
-		border: 1px solid var(--border);
 
 		pre & {
-			background: none;
 			padding: 0;
-			border: none;
+			background: none;
 			font-size: inherit;
 		}
 	}
 
-	strong {
-		font-weight: var(--weight-bold);
+	figure {
+		margin-top: var(--space-5);
+	}
+
+	img {
+		border-radius: var(--radius-sm);
+	}
+
+	figcaption {
+		margin-top: var(--space-2);
+		color: var(--muted);
+		font-size: var(--text-xs);
 	}
 
 	hr {
-		border: none;
-		border-top: 1px solid var(--border);
-		margin: var(--space-7) 0;
+		margin-block: var(--space-7);
+		border: 0;
 	}
 }

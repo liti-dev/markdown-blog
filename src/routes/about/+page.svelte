@@ -1,9 +1,15 @@
+<script lang="ts">
+	import Me from '$lib/components/Me.svelte'
+</script>
+
 <svelte:head>
 	<title>About</title>
 	<meta name="description" content="About me" />
 </svelte:head>
 
-<div class="text-column">
+<div class="reading prose">
+	<Me pose="standing" />
+
 	<p>
 		Welcome to my digital garden! This is where I share thoughts about life, learning, and tech. 🌻
 	</p>
@@ -34,25 +40,3 @@
 		<li>Northern Ireland Developers Conference 2023</li>
 	</ul>
 </div>
-
-<style>
-	.text-column {
-		max-inline-size: 60vw;
-		margin-inline: auto;
-	}
-
-	ul {
-		margin: var(--space-4) 0;
-	}
-
-	li {
-		list-style: '› ';
-		margin: 0 var(--space-4);
-		padding: var(--space-2);
-	}
-
-	p {
-		margin-bottom: var(--space-5);
-		line-height: var(--leading-relaxed);
-	}
-</style>

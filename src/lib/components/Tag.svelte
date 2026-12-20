@@ -1,41 +1,59 @@
 <script lang="ts">
-	import { getCategoryStyles } from '$lib/utils'
+	import { topicLabel } from '$lib/utils'
+	import GrowIcon from './GrowIcon.svelte'
 
-	let { category, href = '' }: { category: string; href?: string } = $props()
-	const styles = getCategoryStyles(category)
+	let { category, count }: { category: string; count: number } = $props()
+
+	// A topic is a plant until it has three posts
+	const TREE_AT = 3
+	const label = $derived(topicLabel(category))
 </script>
 
-{#if href}
-	<a {href} class="tag" style="border-color: {styles.color}; color: {styles.color};">
-		{category}
-	</a>
-{:else}
-	<span class="tag" style="border-color: {styles.color}; color: {styles.color};">
-		{category}
-	</span>
-{/if}
+<a
+	href="/category/{category}"
+	class="tag"
+	aria-label="{label}, {count} {count === 1 ? 'post' : 'posts'}"
+>
+	<GrowIcon name={count >= TREE_AT ? 'tree' : 'plant'} />
+	{label}
+	<span class="count">{count}</span>
+</a>
 
 <style>
 	.tag {
-		display: inline-block;
-		font-family: var(--font-mono);
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding: var(--space-1) 0.6875rem var(--space-1) var(--space-2);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-full);
 		font-size: var(--text-xs);
-		line-height: 1;
-		padding: 0.3em 0.6em;
-		border: 1px solid;
-		background: transparent;
-		text-decoration: none;
-		letter-spacing: 0.02em;
-		transition: opacity 0.2s ease;
+		font-weight: var(--weight-medium);
+		line-height: 1.4;
+		white-space: nowrap;
+		transition: background-color 0.15s ease-out;
+
+		/* A larger tap area than the chip itself */
+		&::after {
+			content: '';
+			position: absolute;
+			inset: -5px -3px;
+		}
+
+		&:hover {
+			background: var(--surface);
+		}
+
+		&:hover,
+		&:focus-visible {
+			--grown: 0%;
+			--grow-time: var(--time-open);
+		}
 	}
 
-	a.tag:hover {
-		opacity: 0.7;
-	}
-
-	a.tag,
-	a.tag:visited {
-		color: inherit;
-		border-bottom: 1px solid;
+	.count {
+		color: var(--muted);
+		font-variant-numeric: tabular-nums;
 	}
 </style>

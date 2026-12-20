@@ -10,52 +10,38 @@
 			<a href="https://www.linkedin.com/in/thuyet-ng-03/" target="_blank">LinkedIn</a>
 			<a href="https://bsky.app/profile/tia-nguyen.bsky.social" target="_blank">Bluesky</a>
 		</div>
-		<p>{config.title} &copy {new Date().getFullYear()}</p>
+		<p>{config.title} &copy; {new Date().getFullYear()}</p>
 	</div>
 </footer>
 
 <style>
 	footer {
-		padding-block: var(--space-6);
-		border-top: 1px solid var(--border);
+		width: 100%;
+		max-width: var(--width-page);
+		margin-inline: auto;
+		padding-block: var(--space-7);
+		color: var(--muted);
+		font-size: var(--text-xs);
 	}
 
 	.footer-content {
 		display: flex;
-		flex-direction: column;
-		gap: var(--space-3);
-		align-items: center;
-		text-align: center;
-	}
-
-	.footer-content p {
-		color: var(--text-2);
-		margin: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-3) var(--space-5);
 	}
 
 	.contact {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-4);
-		align-items: center;
-		justify-content: center;
-	}
+		gap: var(--space-2) var(--space-5);
 
-	.contact a {
-		color: var(--text-2);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		text-decoration: none;
-		border-bottom: none;
-	}
+		a {
+			transition: color 0.2s ease-out;
 
-	.contact a:hover {
-		color: var(--brand);
+			&:hover {
+				color: var(--ink);
+			}
+		}
 	}
 </style>

@@ -7,33 +7,14 @@ export function formatDate(date: string, dateStyle: DateStyle = 'medium', locale
 	return dateFormatter.format(dateToFormat)
 }
 
-// Precomputed category styles — outline color per genre
-const categoryStyles: Record<string, { backgroundColor: string; color: string }> = {
-	sustainability: { backgroundColor: 'transparent', color: 'oklch(0.55 0.05 145)' },
-	'green-software': { backgroundColor: 'transparent', color: 'oklch(0.50 0.05 145)' },
-	vscode: { backgroundColor: 'transparent', color: 'oklch(0.55 0.05 280)' },
-	'reading-code': { backgroundColor: 'transparent', color: 'oklch(0.55 0.05 60)' },
-	performance: { backgroundColor: 'transparent', color: 'oklch(0.55 0.05 200)' },
-	security: { backgroundColor: 'transparent', color: 'oklch(0.55 0.05 25)' },
-	learning: { backgroundColor: 'transparent', color: 'oklch(0.55 0.05 170)' },
-	'local-first': { backgroundColor: 'transparent', color: 'oklch(0.50 0.05 180)' },
-	robotics: { backgroundColor: 'transparent', color: 'oklch(0.55 0.05 80)' },
-	software: { backgroundColor: 'transparent', color: 'oklch(0.55 0.05 240)' },
-	career: { backgroundColor: 'transparent', color: 'oklch(0.55 0.05 50)' }
+/** A finished post is a tree; anything else is still growing */
+export function isGrown(post: { status?: string }) {
+	return post.status === 'tree'
 }
 
-const defaultStyle = { backgroundColor: 'transparent', color: 'oklch(0.55 0.03 90)' }
-
-export function getCategoryColor(category: string): string {
-	return categoryStyles[category]?.backgroundColor || defaultStyle.backgroundColor
-}
-
-export function getCategoryTextColor(category: string): string {
-	return categoryStyles[category]?.color || defaultStyle.color
-}
-
-export function getCategoryStyles(category: string): { backgroundColor: string; color: string } {
-	return categoryStyles[category] || defaultStyle
+/** 'green-software' reads as 'green software'; local-first keeps its hyphen */
+export function topicLabel(category: string) {
+	return category === 'local-first' ? category : category.replaceAll('-', ' ')
 }
 
 export async function getBacklinks(

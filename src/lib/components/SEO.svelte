@@ -24,6 +24,35 @@
 
 	const fullUrl = $derived(page.url.pathname === '/' ? url : `${url}${page.url.pathname}`)
 	const fullTitle = $derived(slug ? title : `${title} | ${siteTitle}`)
+
+	const person = { '@type': 'Person', name: author }
+	const structuredData = $derived(
+		type === 'article'
+			? {
+					'@context': 'https://schema.org',
+					'@type': 'BlogPosting',
+					headline: title,
+					description,
+					author: person,
+					datePublished: publishedTime,
+					dateModified: publishedTime,
+					url: fullUrl,
+					mainEntityOfPage: { '@type': 'WebPage', '@id': fullUrl },
+					publisher: person,
+					keywords: tags.join(', ')
+				}
+			: {
+					'@context': 'https://schema.org',
+					'@type': 'Blog',
+					name: siteTitle,
+					description,
+					url: fullUrl,
+					author: person,
+					publisher: person
+				}
+	)
+	// Escaping < keeps a title from closing the script tag early
+	const jsonLd = $derived(JSON.stringify(structuredData).replaceAll('<', '\\u003c'))
 </script>
 
 <svelte:head>
@@ -43,7 +72,7 @@
 	{#if type === 'article' && publishedTime}
 		<meta property="article:published_time" content={publishedTime} />
 		<meta property="article:author" content={author} />
-		{#each tags as tag}
+		{#each tags as tag (tag)}
 			<meta property="article:tag" content={tag} />
 		{/each}
 	{/if}
@@ -57,48 +86,6 @@
 	{/if}
 
 	<!-- Structured Data -->
-	{#if type === 'article'}
-		{@html `<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@type": "BlogPosting",
-			"headline": "${title}",
-			"description": "${description}",
-			"author": {
-				"@type": "Person",
-				"name": "${author}"
-			},
-			"datePublished": "${publishedTime}",
-			"dateModified": "${publishedTime}",
-			"url": "${fullUrl}",
-			"mainEntityOfPage": {
-				"@type": "WebPage",
-				"@id": "${fullUrl}"
-			},
-			"publisher": {
-				"@type": "Person",
-				"name": "${author}"
-			},
-			"keywords": "${tags.join(', ')}"
-		}
-		</script>`}
-	{:else}
-		{@html `<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@type": "Blog",
-			"name": "${siteTitle}",
-			"description": "${description}",
-			"url": "${fullUrl}",
-			"author": {
-				"@type": "Person",
-				"name": "${author}"
-			},
-			"publisher": {
-				"@type": "Person",
-				"name": "${author}"
-			}
-		}
-		</script>`}
-	{/if}
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- our own JSON, with < escaped -->
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>

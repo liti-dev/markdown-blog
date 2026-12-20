@@ -396,12 +396,11 @@ safety net if the agent crashes without triggering the stop hook.
 
   th, td {
     padding: 0.75rem 1.25rem;
-    border: 1px solid var(--border);
     text-align: left;
   }
 
   th {
-    font-weight: bold;
-    background: var(--surface-2);
+    font-weight: var(--weight-medium);
+    background: var(--surface);
   }
 </style>

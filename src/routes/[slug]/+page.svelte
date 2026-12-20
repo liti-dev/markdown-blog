@@ -1,10 +1,13 @@
 <script lang="ts">
-	import { formatDate } from '$lib/utils'
+	import { formatDate, isGrown, topicLabel } from '$lib/utils'
 	import Backlinks from '$lib/components/Backlinks.svelte'
+	import BackLink from '$lib/components/BackLink.svelte'
+	import Icon from '$lib/components/Icon.svelte'
 	import SEO from '$lib/components/SEO.svelte'
-	import Tag from '$lib/components/Tag.svelte'
 
 	let { data } = $props()
+
+	const grown = $derived(isGrown(data.meta))
 </script>
 
 <SEO
@@ -16,73 +19,52 @@
 	tags={data.meta.categories}
 />
 
-<nav class="back-nav">
-	<a href="/">← 🌳 Back to garden </a>
-</nav>
+<div class="reading">
+	<BackLink />
 
-<article>
-	<hgroup>
-		<h1>{data.meta.status === 'tree' ? '' : '(Draft)'} {data.meta.title}</h1>
-		<p>Published at {formatDate(data.meta.date)}</p>
-	</hgroup>
+	<article>
+		<h1>{data.meta.title}</h1>
+		<div class="meta">
+			<span class="status">
+				<Icon name={grown ? 'tree' : 'plant'} />
+				{grown ? 'Full grown' : 'Still growing'}
+			</span>
+			<span>{formatDate(data.meta.date)}</span>
+			{#each data.meta.categories as category (category)}
+				<a href="/category/{category}">{topicLabel(category)}</a>
+			{/each}
+		</div>
 
-	<div class="tags">
-		{#each data.meta.categories as category}
-			<Tag {category} href={`/category/${category}`} />
-		{/each}
-	</div>
+		<div class="prose">
+			<data.content />
+		</div>
 
-	<div class="prose">
-		<data.content />
-	</div>
-
-	<Backlinks backlinks={data.backlinks} />
-</article>
+		<Backlinks backlinks={data.backlinks} />
+	</article>
+</div>
 
 <style>
-	.back-nav {
-		max-inline-size: 60vw;
-		margin-inline: auto;
-		margin-bottom: var(--space-5);
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1) 1.125rem;
+		margin-block: 0.875rem 2.25rem;
+		color: var(--muted);
+		font-size: var(--text-sm);
 
 		a {
-			color: var(--text-2);
-			text-decoration: none;
-			font-family: var(--font-mono);
-			font-size: var(--text-sm);
-			transition: color 0.2s ease;
-			border-bottom: none;
+			transition: color 0.2s ease-out;
 
 			&:hover {
-				color: var(--text-1);
+				color: var(--ink);
 			}
 		}
 	}
 
-	article {
-		max-inline-size: 60vw;
-		margin-inline: auto;
-
-		h1 {
-			text-transform: capitalize;
-			font-size: var(--text-2xl);
-			font-weight: var(--weight-bold);
-			line-height: var(--leading-tight);
-			max-inline-size: none;
-		}
-
-		h1 + p {
-			margin-top: var(--space-2);
-			color: var(--text-2);
-			font-family: var(--font-mono);
-			font-size: var(--text-sm);
-		}
-
-		.tags {
-			display: flex;
-			gap: var(--space-3);
-			margin-top: var(--space-5);
-			flex-wrap: wrap;
-		}
+	.status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4375rem;
 	}
 </style>
