@@ -21,3 +21,8 @@ export type Post = {
 	published: boolean
 	status: string
 }
+
+export type Topic = {
+	category: string
+	count: number
+}

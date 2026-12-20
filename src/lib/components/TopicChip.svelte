@@ -2,7 +2,14 @@
 	import { topicLabel } from '$lib/utils'
 	import GrowIcon from './GrowIcon.svelte'
 
-	let { category, count }: { category: string; count: number } = $props()
+	interface Props {
+		category: string
+		count: number
+		/** The topic being shown; clicking it again shows every post */
+		current?: boolean
+	}
+
+	let { category, count, current = false }: Props = $props()
 
 	// A topic is a plant until it has three posts
 	const TREE_AT = 3
@@ -10,9 +17,12 @@
 </script>
 
 <a
-	href="/category/{category}"
-	class="tag"
-	aria-label="{label}, {count} {count === 1 ? 'post' : 'posts'}"
+	href={current ? '/' : `/category/${category}`}
+	class="chip"
+	aria-label="{label}, {count} {count === 1 ? 'post' : 'posts'}{current
+		? ' shown. Show every post'
+		: ''}"
+	aria-current={current ? 'page' : undefined}
 >
 	<GrowIcon name={count >= TREE_AT ? 'tree' : 'plant'} />
 	{label}
@@ -20,7 +30,7 @@
 </a>
 
 <style>
-	.tag {
+	.chip {
 		position: relative;
 		display: inline-flex;
 		align-items: center;
@@ -32,7 +42,9 @@
 		font-weight: var(--weight-medium);
 		line-height: 1.4;
 		white-space: nowrap;
-		transition: background-color 0.15s ease-out;
+		transition:
+			background-color 0.15s ease-out,
+			transform 0.16s var(--ease-out);
 
 		/* A larger tap area than the chip itself */
 		&::after {
@@ -41,12 +53,18 @@
 			inset: -5px -3px;
 		}
 
-		&:hover {
+		&:hover,
+		&[aria-current] {
 			background: var(--surface);
 		}
 
+		&:active {
+			transform: var(--press);
+		}
+
 		&:hover,
-		&:focus-visible {
+		&:focus-visible,
+		&[aria-current] {
 			--grown: 0%;
 			--grow-time: var(--time-open);
 		}

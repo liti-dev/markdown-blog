@@ -4,14 +4,15 @@
 	interface Props {
 		totalPages: number
 		currentPage: number
+		onchange: (page: number) => void
 	}
 
-	let { totalPages, currentPage = $bindable() }: Props = $props()
+	let { totalPages, currentPage, onchange }: Props = $props()
 
 	const pages = $derived(Array.from({ length: totalPages }, (_, i) => i + 1))
 
 	function goToPage(page: number) {
-		currentPage = page
+		onchange(page)
 		window.scrollTo({ top: 0 })
 	}
 </script>
@@ -68,11 +69,16 @@
 		border-radius: var(--radius-full);
 		transition:
 			background-color 0.15s ease-out,
-			color 0.15s ease-out;
+			color 0.15s ease-out,
+			transform 0.16s var(--ease-out);
 
 		&:hover:not(:disabled) {
 			background: var(--surface);
 			color: var(--ink);
+		}
+
+		&:active:not(:disabled) {
+			transform: var(--press);
 		}
 
 		&[aria-current] {

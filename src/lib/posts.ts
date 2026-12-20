@@ -1,4 +1,4 @@
-import type { Post, Categories } from '$lib/types'
+import type { Post, Topic } from '$lib/types'
 
 export async function getPosts() {
 	let posts: Post[] = []
@@ -25,7 +25,13 @@ export async function getPosts() {
 	return posts
 }
 
-export async function getPostsByCategory(category: Categories) {
-	const posts = await getPosts()
-	return posts.filter((post) => post.categories.includes(category))
+/** Every topic and its number of posts, most posts first */
+export function getTopics(posts: Post[]): Topic[] {
+	const counts = new Map<string, number>()
+	for (const category of posts.flatMap((post) => post.categories)) {
+		counts.set(category, (counts.get(category) ?? 0) + 1)
+	}
+	return [...counts]
+		.map(([category, count]) => ({ category, count }))
+		.sort((a, b) => b.count - a.count || a.category.localeCompare(b.category))
 }

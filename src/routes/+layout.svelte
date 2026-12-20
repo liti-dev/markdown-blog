@@ -1,20 +1,38 @@
 <script lang="ts">
-	import Footer from './footer.svelte'
-	import Header from './header.svelte'
+	import { onNavigate } from '$app/navigation'
+	import { glide } from '$lib/glide.svelte'
+	import SiteFooter from '$lib/components/SiteFooter.svelte'
+	import SiteHeader from '$lib/components/SiteHeader.svelte'
 
 	import '../app.css'
 
 	let { children } = $props()
+
+	onNavigate((navigation) => {
+		if (!document.startViewTransition) return
+		if (navigation.from?.url.pathname === navigation.to?.url.pathname) return
+		// Swiping back on a phone already animates
+		if (navigation.type === 'popstate' && navigation.event.hasUAVisualTransition) return
+
+		glide.update(navigation)
+
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve()
+				await navigation.complete
+			})
+		})
+	})
 </script>
 
 <div class="layout">
-	<Header />
+	<SiteHeader />
 
 	<main>
 		{@render children?.()}
 	</main>
 
-	<Footer />
+	<SiteFooter />
 </div>
 
 <style>

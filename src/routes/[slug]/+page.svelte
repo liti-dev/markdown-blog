@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { glide } from '$lib/glide.svelte'
 	import { formatDate, isGrown, topicLabel } from '$lib/utils'
-	import Backlinks from '$lib/components/Backlinks.svelte'
 	import BackLink from '$lib/components/BackLink.svelte'
+	import ContentLayout from '$lib/components/ContentLayout.svelte'
 	import Icon from '$lib/components/Icon.svelte'
+	import Related from '$lib/components/Related.svelte'
 	import SEO from '$lib/components/SEO.svelte'
 
 	let { data } = $props()
@@ -19,11 +21,11 @@
 	tags={data.meta.categories}
 />
 
-<div class="reading">
+<ContentLayout article>
 	<BackLink />
 
 	<article>
-		<h1>{data.meta.title}</h1>
+		<h1 style:view-transition-name={glide.name(data.meta.slug)}>{data.meta.title}</h1>
 		<div class="meta">
 			<span class="status">
 				<Icon name={grown ? 'tree' : 'plant'} />
@@ -38,12 +40,23 @@
 		<div class="prose">
 			<data.content />
 		</div>
-
-		<Backlinks backlinks={data.backlinks} />
 	</article>
-</div>
+
+	{#snippet side()}
+		<Related posts={data.related} />
+	{/snippet}
+</ContentLayout>
 
 <style>
+	article {
+		max-width: var(--width-reading);
+	}
+
+	/* As wide as its text, so it lines up with the title it glides from */
+	h1 {
+		width: fit-content;
+	}
+
 	.meta {
 		display: flex;
 		flex-wrap: wrap;

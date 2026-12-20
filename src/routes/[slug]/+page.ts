@@ -1,19 +1,15 @@
 import { error } from '@sveltejs/kit'
-import { getBacklinks } from '$lib/utils'
 
 export const prerender = true
 
-export async function load({ params }) {
+export async function load({ params, data }) {
 	try {
 		const post = await import(`../../posts/${params.slug}.md`)
 
-		// Pre-compute backlinks at build time
-		const backlinks = await getBacklinks(params.slug)
-
 		return {
+			...data,
 			content: post.default,
-			meta: { ...post.metadata, slug: params.slug },
-			backlinks
+			meta: { ...post.metadata, slug: params.slug }
 		}
 	} catch {
 		error(404, `Could not find post "${params.slug}"`)

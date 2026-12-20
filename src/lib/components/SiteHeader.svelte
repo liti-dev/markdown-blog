@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state'
 	import * as config from '$lib/config'
-	import Toggle from '$lib/components/Toggle.svelte'
+	import ThemeToggle from './ThemeToggle.svelte'
 
 	const current = (path: string) => (page.url.pathname === path ? 'page' : undefined)
 </script>
@@ -21,7 +21,7 @@
 		</li>
 	</ul>
 
-	<Toggle />
+	<ThemeToggle />
 </nav>
 
 <style>
