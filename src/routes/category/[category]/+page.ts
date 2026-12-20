@@ -33,12 +33,11 @@ async function getPostsByCategory(category: Categories) {
 
 export async function load({ params }) {
 	const { category } = params
-	// console.log("category", category)
 	let posts
 
 	try {
 		posts = await getPostsByCategory(category as Categories)
-	} catch (e) {
+	} catch {
 		// On Vercel/production, SvelteKit only exposes error.message if pass an object as the second argument to error(). Passing a string will not expose it
 		throw error(500, { message: `Failed to load posts for category "${category}"` })
 	}

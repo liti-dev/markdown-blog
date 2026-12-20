@@ -19,8 +19,7 @@ export async function load() {
 			.sort((a, b) => b.count - a.count || a.category.localeCompare(b.category))
 
 		return { posts, topics }
-	} catch (e) {
-		// console.error(e)
+	} catch {
 		throw error(500, 'Failed to load posts')
 	}
 }

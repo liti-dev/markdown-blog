@@ -4,7 +4,7 @@
 
 	import '../app.css'
 
-	let { children, data } = $props()
+	let { children } = $props()
 </script>
 
 <div class="layout">

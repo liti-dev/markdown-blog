@@ -10,7 +10,7 @@
 	<section class="backlinks">
 		<h2>Referenced by</h2>
 		<ul>
-			{#each backlinks as backlink}
+			{#each backlinks as backlink (backlink.slug)}
 				<li>
 					<a href="/{backlink.slug}">
 						{backlink.title}

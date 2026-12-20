@@ -15,7 +15,7 @@ export async function load({ params }) {
 			meta: { ...post.metadata, slug: params.slug },
 			backlinks
 		}
-	} catch (e) {
+	} catch {
 		error(404, `Could not find post "${params.slug}"`)
 	}
 }
