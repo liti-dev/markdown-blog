@@ -1,6 +1,16 @@
 @import '@fontsource-variable/hanken-grotesk';
 @import '@fontsource/jetbrains-mono';
 
+/* Arial at Hanken Grotesk's measured size, so lines don't rewrap when the real font arrives */
+@font-face {
+	font-family: 'Hanken Grotesk Fallback';
+	src: local('Arial');
+	size-adjust: 100.4%;
+	ascent-override: 99.6%;
+	descent-override: 29.9%;
+	line-gap-override: 0%;
+}
+
 /* ─── Reset ─── */
 *,
 *::before,
@@ -39,6 +49,8 @@ ol {
 /* ─── Tokens ─── */
 :root {
 	color-scheme: light dark;
+	/* Short pages have no scrollbar; keeping its space stops the page moving sideways */
+	scrollbar-gutter: stable;
 
 	/* Color: five roles, each with a light and a dark value. Change the palette here only. */
 	--bg: light-dark(oklch(0.988 0.0013 106), oklch(0.186 0.002 107)); /* #fbfbfa, #131312 */
@@ -55,7 +67,7 @@ ol {
 	--line-strong: color-mix(in oklab, var(--ink) 35%, transparent);
 
 	/* Type */
-	--font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+	--font-sans: 'Hanken Grotesk Variable', 'Hanken Grotesk Fallback', system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', monospace;
 
 	--text-xs: 0.875rem;
@@ -96,6 +108,11 @@ ol {
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--time-open: 0.4s;
 	--time-close: 0.18s;
+	--press: scale(0.97);
+
+	@media (prefers-reduced-motion: reduce) {
+		--press: none;
+	}
 
 	/* Code blocks (Shiki's css-variables theme, see svelte.config.js) */
 	--shiki-foreground: var(--ink);
@@ -182,6 +199,37 @@ button {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
 	border-radius: var(--radius-sm);
+}
+
+/* ─── Moving between pages (see glide.svelte.ts) ─── */
+::view-transition {
+	pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.15s;
+}
+
+::view-transition-group(post-title) {
+	animation-duration: 0.25s;
+	animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* The two titles wrap differently, so one leaves before the other shows, and neither is stretched */
+::view-transition-old(post-title),
+::view-transition-new(post-title) {
+	width: auto;
+	height: auto;
+}
+
+::view-transition-old(post-title) {
+	animation-duration: 0.08s;
+}
+
+::view-transition-new(post-title) {
+	animation-duration: 0.17s;
+	animation-delay: 0.08s;
 }
 
 /* ─── Reading column: posts, Now, About ─── */
@@ -292,6 +340,8 @@ button {
 
 	img {
 		border-radius: var(--radius-sm);
+		/* Fills the image's space until it loads */
+		background: var(--surface);
 	}
 
 	figcaption {
